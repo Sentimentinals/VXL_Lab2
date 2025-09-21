@@ -1,0 +1,124 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<projectDescription>
+	<name>Lab2</name>
+	<comment></comment>
+	<projects>
+	</projects>
+	<buildSpec>
+		<buildCommand>
+			<name>org.eclipse.cdt.managedbuilder.core.genmakebuilder</name>
+			<triggers>clean,full,incremental,</triggers>
+			<arguments>
+			</arguments>
+		</buildCommand>
+		<buildCommand>
+			<name>org.eclipse.cdt.managedbuilder.core.ScannerConfigBuilder</name>
+			<triggers>full,incremental,</triggers>
+			<arguments>
+			</arguments>
+		</buildCommand>
+	</buildSpec>
+	<natures>
+		<nature>com.st.stm32cube.ide.mcu.MCUProjectNature</nature>
+		<nature>com.st.stm32cube.ide.mcu.MCUCubeProjectNature</nature>
+		<nature>org.eclipse.cdt.core.cnature</nature>
+		<nature>com.st.stm32cube.ide.mcu.MCUCubeIdeServicesRevAev2ProjectNature</nature>
+		<nature>com.st.stm32cube.ide.mcu.MCUAdvancedStructureProjectNature</nature>
+		<nature>com.st.stm32cube.ide.mcu.MCUSingleCpuProjectNature</nature>
+		<nature>com.st.stm32cube.ide.mcu.MCURootProjectNature</nature>
+		<nature>org.eclipse.cdt.managedbuilder.core.managedBuildNature</nature>
+		<nature>org.eclipse.cdt.managedbuilder.core.ScannerConfigNature</nature>
+	</natures>
+	<linkedResources>
+		<link>
+			<name>Core/Src/ex1.c</name>
+			<type>1</type>
+			<location>D:/VXL Lab/Lab2/Core/Src/ex1.c</location>
+		</link>
+		<link>
+			<name>Core/Src/ex1.h</name>
+			<type>1</type>
+			<location>D:/VXL Lab/Lab2/Core/Src/ex1.h</location>
+		</link>
+		<link>
+			<name>Core/Src/ex10.c</name>
+			<type>1</type>
+			<location>D:/VXL Lab/Lab2/Core/Src/ex10.c</location>
+		</link>
+		<link>
+			<name>Core/Src/ex10.h</name>
+			<type>1</type>
+			<location>D:/VXL Lab/Lab2/Core/Src/ex10.h</location>
+		</link>
+		<link>
+			<name>Core/Src/ex3.c</name>
+			<type>1</type>
+			<location>D:/VXL Lab/Lab2/Core/Src/ex3.c</location>
+		</link>
+		<link>
+			<name>Core/Src/ex3.h</name>
+			<type>1</type>
+			<location>D:/VXL Lab/Lab2/Core/Src/ex3.h</location>
+		</link>
+		<link>
+			<name>Core/Src/ex4.c</name>
+			<type>1</type>
+			<location>D:/VXL Lab/Lab2/Core/Src/ex4.c</location>
+		</link>
+		<link>
+			<name>Core/Src/ex4.h</name>
+			<type>1</type>
+			<location>D:/VXL Lab/Lab2/Core/Src/ex4.h</location>
+		</link>
+		<link>
+			<name>Core/Src/ex5.c</name>
+			<type>1</type>
+			<location>D:/VXL Lab/Lab2/Core/Src/ex5.c</location>
+		</link>
+		<link>
+			<name>Core/Src/ex5.h</name>
+			<type>1</type>
+			<location>D:/VXL Lab/Lab2/Core/Src/ex5.h</location>
+		</link>
+		<link>
+			<name>Core/Src/ex6.c</name>
+			<type>1</type>
+			<location>D:/VXL Lab/Lab2/Core/Src/ex6.c</location>
+		</link>
+		<link>
+			<name>Core/Src/ex6.h</name>
+			<type>1</type>
+			<location>D:/VXL Lab/Lab2/Core/Src/ex6.h</location>
+		</link>
+		<link>
+			<name>Core/Src/ex7.c</name>
+			<type>1</type>
+			<location>D:/VXL Lab/Lab2/Core/Src/ex7.c</location>
+		</link>
+		<link>
+			<name>Core/Src/ex7.h</name>
+			<type>1</type>
+			<location>D:/VXL Lab/Lab2/Core/Src/ex7.h</location>
+		</link>
+		<link>
+			<name>Core/Src/ex8.c</name>
+			<type>1</type>
+			<location>D:/VXL Lab/Lab2/Core/Src/ex8.c</location>
+		</link>
+		<link>
+			<name>Core/Src/ex8.h</name>
+			<type>1</type>
+			<location>D:/VXL Lab/Lab2/Core/Src/ex8.h</location>
+		</link>
+		<link>
+			<name>Core/Src/ex9.c</name>
+			<type>1</type>
+			<location>D:/VXL Lab/Lab2/Core/Src/ex9.c</location>
+		</link>
+		<link>
+			<name>Core/Src/ex9.h</name>
+			<type>1</type>
+			<location>D:/VXL Lab/Lab2/Core/Src/ex9.h</location>
+		</link>
+	</linkedResources>
+</projectDescription>

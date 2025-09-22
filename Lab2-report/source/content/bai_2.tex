@@ -140,12 +140,22 @@ Students are proposed to use the function \textbf{display7SEG(int num)} in the L
 \textbf{Report 1: } Capture your schematic from Proteus and show in the report.\\
 \begin{figure}[H]
 	\centering
-	\includegraphics[width=5in]{source/picture/bai_1/Ex2_schematic.png}
+	\includegraphics[width=5in]{source/picture/bai_2/Ex1_schematic.png}
 	\caption*{\textit{\href{https://github.com/Sentimentinals/VXL-Lab-1/blob/master/Ex2.pdsprj}{Proteus Repository}}}
 	\label{bai2}
 \end{figure}
 \textbf{Report 2: } Present your source code in the \textbf{HAL\_TIM\_PeriodElapsedCallback} function.\\
-
+\begin{lstlisting}[caption=Timer interrupt]
+void ex1_run(void)
+{
+	timer_counter++;
+	
+	if (timer_counter >= TIMER_500MS) {
+		timer_counter = 0;
+		timer_flag = 1;
+	}
+}
+\end{lstlisting}
 \textbf{Short question: } What is the frequency of the scanning process?\\
 
 \subsection{Exercise 2}
@@ -161,9 +171,22 @@ Extend to 4 seven segment LEDs and two LEDs (connected to PA4, labeled as \textb
 Blink the two LEDs every second. Meanwhile, number 3 is displayed on the third seven segment and number 0 is displayed on the last one (to present 12 hour and a half). The switching time for each seven segment LED is also a half of second (500ms). \textbf{Implement your code in the timer interrupt function.}\\
 
 \textbf{Report 1: } Capture your schematic from Proteus and show in the report.\\
-
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=5in]{source/picture/bai_2/Ex2_schematic.png}
+	\caption*{\textit{\href{https://github.com/Sentimentinals/VXL-Lab-1/blob/master/Ex2.pdsprj}{Proteus Repository}}}
+	\label{bai2}
+\end{figure}
 \textbf{Report 2: } Present your source code in the \textbf{HAL\_TIM\_PeriodElapsedCallback} function.\\
-
+\begin{lstlisting}[caption=Timer interrupt]
+void ex2_run(void)
+{
+	if (++timer_counter >= TIMER_500MS) {
+		timer_counter = 0;
+		timer_flag = 1;
+	}
+}
+\end{lstlisting}
 \textbf{Short question: } What is the frequency of the scanning process?\\
 
 \subsection{Exercise 3}
@@ -196,9 +219,47 @@ void update7SEG(int index){
 This function should be invoked in the timer interrupt, e.g update7SEG(index\_led++). The variable \textbf{index\_led} is updated to stay in a valid range, which is from 0 to 3. \\
 
 \textbf{Report 1: } Present the source code of the update7SEG function. \\
-
+\begin{lstlisting}[caption=update7SEG()]
+void update7SEG(int index)
+{
+	switch(index) {
+		case 0:
+		display7SEG(led_buffer[0]);
+		HAL_GPIO_WritePin(GPIOA, EN0_Pin, GPIO_PIN_RESET);
+		break;
+		
+		case 1:
+		display7SEG(led_buffer[1]);
+		HAL_GPIO_WritePin(GPIOA, EN1_Pin, GPIO_PIN_RESET);
+		break;
+		
+		case 2:
+		display7SEG(led_buffer[2]);
+		HAL_GPIO_WritePin(GPIOA, EN2_Pin, GPIO_PIN_RESET);
+		break;
+		
+		case 3:
+		display7SEG(led_buffer[3]);
+		HAL_GPIO_WritePin(GPIOA, EN3_Pin, GPIO_PIN_RESET);
+		break;
+		
+		default:
+		break;
+	}
+}
+\end{lstlisting}
 \textbf{Report 2: } Present the source code in the HAL\_TIM\_PeriodElapsedCallback.\\
-
+\begin{lstlisting}
+void ex3_run(void)
+{
+	timer_counter++;
+	
+	if (timer_counter >= TIMER_500MS) {
+		timer_counter = 0;
+		timer_flag = 1;
+	}
+}
+\end{lstlisting}
 Students are proposed to change the values in the \textbf{led\_buffer} array for unit test this function, which is used afterward.
 
 \subsection{Exercise 4}
@@ -206,7 +267,18 @@ Change the period of invoking update7SEG function in order to set the frequency 
 
 
 \textbf{Report 1: } Present the source code in the \textbf{HAL\_TIM\_PeriodElapsedCallback}. \\
-
+\begin{lstlisting}
+void ex4_run(void)
+{
+	led_switch_count++;
+	if (led_switch_count >= 2) {
+		led_switch_count = 0;
+		led_switch_flag = 1;
+	}
+	
+	dot_flag = 1;
+}
+\end{lstlisting}
 \subsection{Exercise 5}
 Implement a digital clock with \textbf{hour} and \textbf {minute} information displayed by 2 seven segment LEDs. The code skeleton in the \textbf{main} function is presented as follows:
 \begin{lstlisting}[caption=An example for your source code]
@@ -232,8 +304,16 @@ while(1){
 
 The function \textbf{updateClockBuffer} will generate values for the array \textbf{led\_buffer} according to the values of hour and minute. In the case these values are 1 digit number, digit 0 is added. \\
 
-\textbf{Report 1: } Present the source code in the \textbf{updateClockBuffer} function.
-
+\textbf{Report: } Present the source code in the \textbf{updateClockBuffer} function.
+\begin{lstlisting}
+void updateClockBuffer(void)
+{
+	led_buffer[0] = hour / 10;
+	led_buffer[1] = hour % 10;
+	led_buffer[2] = minute / 10;
+	led_buffer[3] = minute % 10;
+}
+\end{lstlisting}
 \subsection{Exercise 6}
 The main target from this exercise to reduce the complexity (or reduce code processing) in the timer interrupt. The time consumed in the interrupt can lead to the nested interrupt issue, which can crash the whole system. A simple solution can disable the timer whenever the interrupt occurs, the enable it again. However, the real-time processing is not guaranteed anymore.\\
 
@@ -283,22 +363,288 @@ while (1){
 \end{lstlisting}
 
 \textbf{Report 1: } if in line 1 of the code above is miss, what happens after that and why?\\
-
-
+\textbf{Answer:} If the line \texttt{setTimer0(1000)} before while loop is missing, the LED RED will not blink because the \texttt{timer0\_counter} variable is initialized to 0. Consequently, the condition \texttt{if (timer0\_counter > 0)} in the \texttt{timer\_run()} function always returns \texttt{false}, preventing the software timer from functioning and \texttt{timer0\_flag} from ever being set. The \texttt{setTimer0()} function serves as a "bootstrap" mechanism to initiate the countdown process of the software timer.
 \textbf{Report 2: } if in line 1 of the code above is changed to setTimer0(1), what happens after that and why?\\
-
+\textbf{Answer:} If the line is changed to \texttt{setTimer0(1)}, the LED RED will still not blink because \texttt{timer0\_counter = 1 / TIMER\_CYCLE = 1 / 10 = 0} due to integer division. This results in the same scenario as the missing \texttt{setTimer0()} case, where \texttt{timer0\_counter} remains 0, causing the condition \texttt{if (timer0\_counter > 0)} to always evaluate to \texttt{false}. The minimum effective duration for \texttt{setTimer0()} must be at least equal to \texttt{TIMER\_CYCLE} (10ms) to ensure \texttt{timer0\_counter > 0} and enable proper software timer operation.
 \textbf{Report 3: } if in line 1 of the code above is changed to setTimer0(10), what is changed compared to 2 first questions and why?\\
-
+\textbf{Answer:} If the line is changed to \texttt{setTimer0(10)}, the LED RED will now blink, unlike the two previous cases where it remained static. This occurs because \texttt{timer0\_counter = 10 / TIMER\_CYCLE = 10 / 10 = 1}, which satisfies the condition \texttt{if (timer0\_counter > 0)} in \texttt{timer\_run()}. After exactly one timer interrupt cycle (10ms), \texttt{timer0\_counter} decrements to 0, setting \texttt{timer0\_flag = 1}, which triggers the first LED toggle and subsequent \texttt{setTimer0(2000)} call. This demonstrates that 10ms is the minimum effective duration for the software timer, as it equals \texttt{TIMER\_CYCLE} and produces \texttt{timer0\_counter = 1}.
 \subsection{Exercise 7}
 Upgrade the source code in Exercise 5 (update values for hour, minute and second) by using the software timer and remove the HAL\_Delay function at the end. Moreover, the DOT (connected to PA4) of the digital clock is also moved to main function. \\
 
 \textbf{Report 1: } Present your source code in the while loop on main function.
-
+\begin{lstlisting}
+	#include "ex7.h"
+	
+	// Clock variables
+	int hour = 15, minute = 8, second = 50;
+	
+	static int display_counter = 0;
+	static int display_flag = 0;
+	
+	static int dot_counter = 0;
+	static int dot_flag = 0;
+	
+	
+	void ex7_init(void)
+	{
+		display_counter = 0;
+		dot_counter = 0;
+		extern int index_led; 
+		index_led = 0;
+		
+		setTimer0(1000);  // Start with 1 second
+		
+		updateClockBuffer();
+		
+		// Simple GPIO initialization
+		HAL_GPIO_WritePin(GPIOA, EN0_Pin | EN1_Pin | EN2_Pin | EN3_Pin, GPIO_PIN_SET);
+		HAL_GPIO_WritePin(GPIOA, LED_RED_Pin, GPIO_PIN_SET);
+		HAL_GPIO_WritePin(GPIOA, dot_Pin, GPIO_PIN_RESET);  // DOT controlled in ex7_task
+		HAL_GPIO_WritePin(GPIOB, SEG0_Pin|SEG1_Pin|SEG2_Pin|SEG3_Pin|SEG4_Pin|SEG5_Pin|SEG6_Pin, GPIO_PIN_SET);
+	}
+	
+	// Update clock buffer with current time
+	void updateClockBuffer(void)
+	{
+		extern int led_buffer[4];  // From ex3 (via ex5.h)
+		led_buffer[0] = hour / 10;
+		led_buffer[1] = hour % 10;
+		led_buffer[2] = minute / 10;
+		led_buffer[3] = minute % 10;
+	}
+	
+	// Update clock values (hour, minute, second)
+	void updateClock(void)
+	{
+		second++;
+		if (second >= 60) {
+			second = 0;
+			minute++;
+			if (minute >= 60) {
+				minute = 0;
+				hour++;
+				if (hour >= 24) {
+					hour = 0;
+				}
+			}
+		}
+		updateClockBuffer();  // Update display buffer
+	}
+	
+	// Timer interrupt callback: ONLY hardware timers (Ex7 requirement - opposite of Ex1-5)
+	void ex7_run(void)
+	{
+		// Display switching timer (500ms) - sets flag only
+		display_counter++;
+		if (display_counter >= TIMER_500MS) {
+			display_counter = 0;
+			display_flag = 1;
+		}
+		
+		// DOT blinking timer (1s) - sets flag only  
+		dot_counter++;
+		if (dot_counter >= TIMER_1S) {
+			dot_counter = 0;
+			dot_flag = 1;
+		}
+		
+		// Clock update timer (1s using software timer from ex6)
+		timer_run();  // From ex6.c - manages timer0_counter and timer0_flag
+	}
+	void ex7_task(void)
+	{
+		extern int index_led;     // From ex3.h (via ex5.h)
+		extern const int MAX_LED; // From ex3.h (via ex5.h)
+		extern int timer0_flag;   // From ex6.h
+		
+		// Handle display switching (500ms cycle) 
+		if (display_flag) {
+			display_flag = 0;
+			
+			HAL_GPIO_WritePin(GPIOA, EN0_Pin | EN1_Pin | EN2_Pin | EN3_Pin, GPIO_PIN_SET);
+			update7SEG(index_led);  // From ex3.c (via ex5.h)
+			
+			index_led++;
+			if (index_led >= MAX_LED) {
+				index_led = 0;
+			}
+		}
+		
+		// Handle DOT blinking (1s ON/OFF)
+		if (dot_flag) {
+			dot_flag = 0;
+			HAL_GPIO_TogglePin(GPIOA, dot_Pin);
+		}
+		
+		// Handle clock update (1s using software timer from ex6)
+		if (timer0_flag == 1) {
+			updateClock();
+			setTimer0(1000);  // Reset timer for next 1s (from ex6)
+		}
+	}
+\end{lstlisting}
 \subsection{Exercise 8}
 Move also the update7SEG() function from the interrupt  timer to the main. Finally, the timer interrupt only used to handle  software timers. All processing (or complex computations) is move to an infinite loop on the main function, optimizing the complexity of the interrupt  handler function.\\
 
 \textbf{Report 1: } Present your source code in the the main function. In the case more extra functions are used (e.g. the second software timer), present them in the report as well.
+\begin{lstlisting}
+#include "ex8.h"
 
+// Clock variables
+int hour = 15, minute = 8, second = 50;
+
+int display_timer_counter = 0;
+int display_timer_flag = 0;
+int dot_timer_counter = 0;
+int dot_timer_flag = 0;
+int clock_timer_counter = 0;
+int clock_timer_flag = 0;
+
+// Display index for main task processing
+static int display_index = 0;
+
+// Set display switching timer (500ms)
+void setDisplayTimer(int duration)
+{
+	extern int TIMER_CYCLE;  // From ex6.c (10ms)
+	display_timer_counter = duration / TIMER_CYCLE;
+	display_timer_flag = 0;
+}
+
+// Set DOT blinking timer (1s)
+void setDotTimer(int duration)
+{
+	extern int TIMER_CYCLE;  // From ex6.c (10ms)
+	dot_timer_counter = duration / TIMER_CYCLE;
+	dot_timer_flag = 0;
+}
+
+// Set clock update timer (1s)
+void setClockTimer(int duration)
+{
+	extern int TIMER_CYCLE;  // From ex6.c (10ms)
+	clock_timer_counter = duration / TIMER_CYCLE;
+	clock_timer_flag = 0;
+}
+
+// Initialize exercise 8: setup GPIO pins and variables
+void ex8_init(void)
+{
+	display_index = 0;
+	extern int index_led;  // From ex3.h (via ex5.h)
+	index_led = 0;
+	
+	// Initialize all software timers
+	setDisplayTimer(500);  
+	setDotTimer(1000);     
+	setClockTimer(1000);
+	
+	updateClockBuffer();
+	
+	// Simple GPIO initialization
+	HAL_GPIO_WritePin(GPIOA, EN0_Pin | EN1_Pin | EN2_Pin | EN3_Pin, GPIO_PIN_SET);
+	HAL_GPIO_WritePin(GPIOA, LED_RED_Pin, GPIO_PIN_SET);
+	HAL_GPIO_WritePin(GPIOA, dot_Pin, GPIO_PIN_RESET);  // DOT controlled in ex8_task
+	HAL_GPIO_WritePin(GPIOB, SEG0_Pin|SEG1_Pin|SEG2_Pin|SEG3_Pin|SEG4_Pin|SEG5_Pin|SEG6_Pin, GPIO_PIN_SET);
+}
+
+// Update clock buffer with current time
+void updateClockBuffer(void)
+{
+	extern int led_buffer[4];  // From ex3 (via ex5.h)
+	led_buffer[0] = hour / 10;
+	led_buffer[1] = hour % 10;
+	led_buffer[2] = minute / 10;
+	led_buffer[3] = minute % 10;
+}
+
+// Update clock values (hour, minute, second)
+void updateClock(void)
+{
+	second++;
+	if (second >= 60) {
+		second = 0;
+		minute++;
+		if (minute >= 60) {
+			minute = 0;
+			hour++;
+			if (hour >= 24) {
+				hour = 0;
+			}
+		}
+	}
+	updateClockBuffer();  // Update display buffer
+}
+
+// Timer interrupt: ONLY software timers (Ex8 requirement - ultimate optimization)
+void ex8_run(void)
+{
+	// Display switching software timer - NO GPIO processing in interrupt!
+	if (display_timer_counter > 0) {
+		display_timer_counter--;
+		if (display_timer_counter == 0) {
+			display_timer_flag = 1;
+		}
+	}
+	
+	// DOT blinking software timer - NO GPIO processing in interrupt!
+	if (dot_timer_counter > 0) {
+		dot_timer_counter--;
+		if (dot_timer_counter == 0) {
+			dot_timer_flag = 1;
+		}
+	}
+	
+	// Clock update software timer - NO complex logic in interrupt!
+	if (clock_timer_counter > 0) {
+		clock_timer_counter--;
+		if (clock_timer_counter == 0) {
+			clock_timer_flag = 1;
+		}
+	}
+}
+
+// Task function: ALL processing moved to main (including update7SEG)
+void ex8_task(void)
+{
+	extern int index_led;     
+	extern const int MAX_LED; 
+	
+	if (display_timer_flag) {
+		display_timer_flag = 0;
+		
+		// ALL display processing moved to main (Ex8 requirement - opposite of Ex1-5)
+		HAL_GPIO_WritePin(GPIOA, EN0_Pin | EN1_Pin | EN2_Pin | EN3_Pin, GPIO_PIN_SET);
+		update7SEG(index_led);  // MOVED FROM INTERRUPT TO MAIN (Ex8 requirement)!
+		
+		index_led++;
+		if (index_led >= MAX_LED) {
+			index_led = 0;
+		}
+		
+		// Reset timer for next 500ms
+		setDisplayTimer(500);
+	}
+	
+	// Handle DOT blinking (1s ON/OFF) - moved from interrupt
+	if (dot_timer_flag) {
+		dot_timer_flag = 0;
+		
+		// DOT processing in main task (not interrupt)
+		HAL_GPIO_TogglePin(GPIOA, dot_Pin);
+		
+		setDotTimer(1000);
+	}
+	
+	if (clock_timer_flag) {
+		clock_timer_flag = 0;
+		
+		updateClock();
+		
+		setClockTimer(1000);
+	}
+}
+\end{lstlisting}
 \subsection{Exercise 9}
 
 This is an extra works for this lab. A LED Matrix is added to the system. A reference design is shown in figure bellow:
@@ -312,34 +658,66 @@ This is an extra works for this lab. A LED Matrix is added to the system. A refe
 In this schematic, two new components are added, including the \textbf{MATRIX-8X8-RED} and \textbf{ULN2803}, which is an NPN transistor array to enable the power supply for a column of the LED matrix. Students can change the enable signal (from ENM0 to  ENM7) if needed. Finally, the data signal (from ROW0 to ROW7) is connected to PB8 to PB15. \\
 
 \textbf{Report 1: } Present the schematic of your system by capturing the screen in Proteus.\\
-
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=5in]{source/picture/bai_2/Ex9_schematic.png}
+	\caption*{\textit{\href{https://github.com/Sentimentinals/VXL-Lab-1/blob/master/Ex2.pdsprj}{Proteus Repository}}}
+	\label{bai2}
+\end{figure}
 \textbf{Report 2: } Implement the function, updateLEDMatrix(int index), which is similarly  to 4 seven led segments.
 
 \begin{lstlisting}[caption=Function to display data on LED Matrix]
+// Update LED Matrix display based on index
 const int MAX_LED_MATRIX = 8;
 int index_led_matrix = 0;
-uint8_t matrix_buffer[8] = {0x01, 0x02, 0x03, 0x04, 0x05, 0x06, 0x07, 0x08};
-void updateLEDMatrix(int index){
-    switch (index){
-        case 0:
-            break;
-        case 1:
-            break;
-        case 2:
-            break;
-        case 3:
-            break;
-        case 4:
-            break;
-        case 5:
-            break;
-        case 6:
-            break;
-        case 7:
-            break;
-        default:
-            break;
-    }
+uint8_t matrix_buffer [8] = {0 x01 , 0x02 , 0x03 , 0x04 , 0x05 , 0x06 , 0x07 , 0 x08 };
+void updateLEDMatrix(int index)
+{
+	// Turn off all columns first
+	HAL_GPIO_WritePin(GPIOA, ENM0_Pin | ENM1_Pin | ENM2_Pin | ENM3_Pin | 
+	ENM4_Pin | ENM5_Pin | ENM6_Pin | ENM7_Pin, GPIO_PIN_SET);
+	
+	// Set row data based on matrix_buffer[index]
+	uint8_t row_data = matrix_buffer[index];
+	
+	HAL_GPIO_WritePin(GPIOB, ROW0_Pin, (row_data & 0x01) ? GPIO_PIN_SET : GPIO_PIN_RESET);
+	HAL_GPIO_WritePin(GPIOB, ROW1_Pin, (row_data & 0x02) ? GPIO_PIN_SET : GPIO_PIN_RESET);
+	HAL_GPIO_WritePin(GPIOB, ROW2_Pin, (row_data & 0x04) ? GPIO_PIN_SET : GPIO_PIN_RESET);
+	HAL_GPIO_WritePin(GPIOB, ROW3_Pin, (row_data & 0x08) ? GPIO_PIN_SET : GPIO_PIN_RESET);
+	HAL_GPIO_WritePin(GPIOB, ROW4_Pin, (row_data & 0x10) ? GPIO_PIN_SET : GPIO_PIN_RESET);
+	HAL_GPIO_WritePin(GPIOB, ROW5_Pin, (row_data & 0x20) ? GPIO_PIN_SET : GPIO_PIN_RESET);
+	HAL_GPIO_WritePin(GPIOB, ROW6_Pin, (row_data & 0x40) ? GPIO_PIN_SET : GPIO_PIN_RESET);
+	HAL_GPIO_WritePin(GPIOB, ROW7_Pin, (row_data & 0x80) ? GPIO_PIN_SET : GPIO_PIN_RESET);
+	
+	// Turn on corresponding column
+	switch(index) {
+		case 0:
+		HAL_GPIO_WritePin(GPIOA, ENM0_Pin, GPIO_PIN_RESET);
+		break;
+		case 1:
+		HAL_GPIO_WritePin(GPIOA, ENM1_Pin, GPIO_PIN_RESET);
+		break;
+		case 2:
+		HAL_GPIO_WritePin(GPIOA, ENM2_Pin, GPIO_PIN_RESET);
+		break;
+		case 3:
+		HAL_GPIO_WritePin(GPIOA, ENM3_Pin, GPIO_PIN_RESET);
+		break;
+		case 4:
+		HAL_GPIO_WritePin(GPIOA, ENM4_Pin, GPIO_PIN_RESET);
+		break;
+		case 5:
+		HAL_GPIO_WritePin(GPIOA, ENM5_Pin, GPIO_PIN_RESET);
+		break;
+		case 6:
+		HAL_GPIO_WritePin(GPIOA, ENM6_Pin, GPIO_PIN_RESET);
+		break;
+		case 7:
+		HAL_GPIO_WritePin(GPIOA, ENM7_Pin, GPIO_PIN_RESET);
+		break;
+		default:
+		break;
+	}
 }
 \end{lstlisting}
 
@@ -349,3 +727,47 @@ Student are free to choose the invoking frequency of this function. However, thi
 Create an animation on LED matrix, for example, the character is shifted to the left. 
 
 \textbf{Report 1: } Briefly describe your solution and present your source code in the report.
+\indent 
+\textbf{Solution Overview:}
+This exercise implements a dynamic LED matrix display system that demonstrates a continuously shifting character "A" with synchronized LED indicator blinking. The solution employs a multi-timer architecture using time-division multiplexing for matrix display, animation control, and peripheral LED management. Animation is achieved through bitwise left-shift operations on each row of the 8×8 matrix buffer, with MSB wrapping to LSB to create seamless leftward character movement. The system integrates software timers for non-blocking LED RED and DOT blinking (1-second intervals) while maintaining 2ms refresh cycles for smooth matrix display and 300ms animation steps for visually perceptible character motion. All GPIO operations are optimized through shared functions to minimize code redundancy across multiple exercises.
+\begin{lstlisting}[caption=Exercise 10 - Source code]
+#include "ex10.h"
+
+int animation_counter = 0;
+int animation_flag = 0;
+
+// Initialize exercise 10: inherit from ex9 + setup animation
+void ex10_init(void)
+{
+	// Call ex9_init() to inherit all ex9 setup (LED matrix + clock + display)
+	ex9_init();
+}
+
+// Timer interrupt callback: inherit ex9 timers + add animation timer
+void ex10_run(void)
+{
+	ex9_run();
+	
+	animation_counter++;
+	if (animation_counter >= TIMER_ANIMATION) {
+		animation_counter = 0;
+		animation_flag = 1;
+	}
+}
+
+// Task function: inherit ex9 logic + add shift-right animation via column offset
+void ex10_task(void)
+{
+	// Inherit ex9 logic (LED matrix + clock + display)
+	ex9_task();
+	
+	if (animation_flag) {
+		animation_flag = 0;
+		
+		// Move horizontally to the right by increasing column offset (wrap 0..7)
+		extern int matrix_column_offset; // from ex9.c
+		matrix_column_offset = (matrix_column_offset + 1) & 0x07;
+	}
+}
+
+\end{lstlisting}

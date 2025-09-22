@@ -9,7 +9,7 @@ static int dot_flag = 1;
 void ex4_init(void)
 {
     led_switch_count = 0;
-    index_led = 0;
+    index_led = 0; 
     dot_state = 0;
     
     HAL_GPIO_WritePin(GPIOA, EN0_Pin | EN1_Pin | EN2_Pin | EN3_Pin, GPIO_PIN_SET);
@@ -19,24 +19,14 @@ void ex4_init(void)
 }
 
 
-// Timer interrupt callback: count timers and set flags
+// Timer interrupt callback AND task execution (Ex1-5 approach: all in interrupt)
 void ex4_run(void)
 {
     led_switch_count++;
-    if (led_switch_count >= 2) {
+    if (led_switch_count >= 1) {
         led_switch_count = 0;
-        led_switch_flag = 1;
-    }
-    
-    dot_flag = 1;
-}
-
-// Task function: handle LED switching and DOT blinking
-void ex4_task(void)
-{
-    if (led_switch_flag) {
-        led_switch_flag = 0;
         
+        // Execute LED switching task directly in interrupt
         HAL_GPIO_WritePin(GPIOA, EN0_Pin | EN1_Pin | EN2_Pin | EN3_Pin, GPIO_PIN_SET);
         update7SEG(index_led);
         
@@ -46,14 +36,17 @@ void ex4_task(void)
         }
     }
     
-    if (dot_flag) {
-        dot_flag = 0;
-        
-        dot_state = !dot_state;
-        if (dot_state) {
-            HAL_GPIO_WritePin(GPIOA, dot_Pin, GPIO_PIN_SET);
-        } else {
-            HAL_GPIO_WritePin(GPIOA, dot_Pin, GPIO_PIN_RESET);
-        }
+    // Execute DOT blinking task directly in interrupt
+    dot_state = !dot_state;
+    if (dot_state) {
+        HAL_GPIO_WritePin(GPIOA, dot_Pin, GPIO_PIN_SET);
+    } else {
+        HAL_GPIO_WritePin(GPIOA, dot_Pin, GPIO_PIN_RESET);
     }
+}
+
+// Task function: empty for Ex1-5 (all processing in interrupt)
+void ex4_task(void)
+{
+    // Empty - all processing moved to ex4_run() for Ex1-5 optimization
 }

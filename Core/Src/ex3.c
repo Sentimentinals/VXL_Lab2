@@ -1,11 +1,11 @@
 #include "ex3.h"
+#include "ex1.h"  // For display7SEG function
 
 const int MAX_LED = 4;
 int index_led = 0;
 int led_buffer[4] = {1, 2, 3, 4};
 
 static int timer_counter = 0;
-static int timer_flag = 0;
 
 // Initialize exercise 3: setup GPIO pins and variables
 void ex3_init(void)
@@ -47,23 +47,15 @@ void update7SEG(int index)
     }
 }
 
-// Timer interrupt callback: count timer and set flag
+// Timer interrupt callback AND task execution (Ex1-5 approach: all in interrupt)
 void ex3_run(void)
 {
     timer_counter++;
     
     if (timer_counter >= TIMER_500MS) {
         timer_counter = 0;
-        timer_flag = 1;
-    }
-}
-
-// Task function: handle display switching
-void ex3_task(void)
-{
-    if (timer_flag) {
-        timer_flag = 0;
         
+        // Execute task directly in interrupt (Ex1-5 optimization)
         HAL_GPIO_WritePin(GPIOA, EN0_Pin | EN1_Pin | EN2_Pin | EN3_Pin, GPIO_PIN_SET);
         
         update7SEG(index_led++);
@@ -72,4 +64,10 @@ void ex3_task(void)
             index_led = 0;
         }
     }
+}
+
+// Task function: empty for Ex1-5 (all processing in interrupt)
+void ex3_task(void)
+{
+    // Empty - all processing moved to ex3_run() for Ex1-5 optimization
 }

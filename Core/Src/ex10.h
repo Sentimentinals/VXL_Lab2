@@ -2,22 +2,17 @@
 #define __EX10_H__
 
 #include "main.h"
+#include "ex9.h"  // Inherit from ex9 (LED matrix + clock + display logic)
 
-#define TIMER_MATRIX 2      // 2ms per column for smooth display
-#define TIMER_ANIMATION 300 // 300ms per animation step (adjust for speed)
+#define TIMER_ANIMATION (8 * TIMER_MATRIX)  // Shift after one full 8-column scan
 
-// LED Matrix variables
-extern const int MAX_LED_MATRIX;
-extern int index_led_matrix;
-extern const uint8_t char_A_pattern[8];
-extern uint8_t matrix_buffer[8];
+// Animation variables
+extern int animation_counter;
+extern int animation_flag;
 
-// LED Matrix functions
-void ex10_init(void);
-void updateLEDMatrix(int index);
-void shiftLeft(void);
-void resetAnimation(void);
-void ex10_run(void);
-void ex10_task(void);
+// Ex10 specific functions
+void ex10_init(void);              // Initialize animation + inherit ex9
+void ex10_run(void);               // Timer callback (inherit ex9 + animation timer)
+void ex10_task(void);              // Main task (inherit ex9 + animation logic)
 
 #endif /* __EX10_H__ */

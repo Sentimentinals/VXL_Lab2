@@ -5,7 +5,6 @@
 #include "ex3.h"
 
 // Clean timing
-#define TIMER_250MS 25
 
 // Clock variables
 extern int hour, minute, second;

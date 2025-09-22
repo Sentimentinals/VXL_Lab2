@@ -1,98 +1,85 @@
 #include "ex7.h"
 
-// Software timer variables
-int timer0_counter = 0;
-int timer0_flag = 0;
-int TIMER_CYCLE = 10;
+// Clock variables (inherited from ex5 - use extern)
+extern int hour, minute, second;
 
-// Clock variables
-int hour = 15, minute = 8, second = 50;
-int led_buffer[4] = {0, 0, 0, 0};
+static int display_counter = 0;
+static int display_flag = 0;
 
-// Display variables
-static int timer_counter = 0;
-static int index_led = 0;
-static int timer_flag = 0;
-
-// DOT blinking variables
 static int dot_counter = 0;
 static int dot_flag = 0;
-static int dot_state = 0;
 
-// Initialize exercise 7: setup GPIO pins and variables
+
 void ex7_init(void)
 {
-    timer_counter = 0;
-    index_led = 0;
+    display_counter = 0;
     dot_counter = 0;
-    dot_state = 0;
+    extern int index_led; 
+    index_led = 0;
     
-    // Initialize software timer
-    timer0_counter = 0;
-    timer0_flag = 0;
+    setTimer0(1000);  // Start with 1 second
     
-    // Initialize clock buffer
     updateClockBuffer();
     
+    // Simple GPIO initialization
     HAL_GPIO_WritePin(GPIOA, EN0_Pin | EN1_Pin | EN2_Pin | EN3_Pin, GPIO_PIN_SET);
     HAL_GPIO_WritePin(GPIOA, LED_RED_Pin, GPIO_PIN_SET);
-    HAL_GPIO_WritePin(GPIOA, dot_Pin, GPIO_PIN_RESET);
+    HAL_GPIO_WritePin(GPIOA, dot_Pin, GPIO_PIN_RESET);  // DOT controlled in ex7_task
     HAL_GPIO_WritePin(GPIOB, SEG0_Pin|SEG1_Pin|SEG2_Pin|SEG3_Pin|SEG4_Pin|SEG5_Pin|SEG6_Pin, GPIO_PIN_SET);
 }
 
-// Set software timer duration
-void setTimer0(int duration)
-{
-    timer0_counter = duration / TIMER_CYCLE;
-    timer0_flag = 0;
-}
+// updateClockBuffer function inherited from ex5.c
 
-// Run software timer (called in timer interrupt)
-void timer_run(void)
+// Update clock values (hour, minute, second)
+void updateClock(void)
 {
-    if (timer0_counter > 0) {
-        timer0_counter--;
-        if (timer0_counter == 0) {
-            timer0_flag = 1;
+    second++;
+    if (second >= 60) {
+        second = 0;
+        minute++;
+        if (minute >= 60) {
+            minute = 0;
+            hour++;
+            if (hour >= 24) {
+                hour = 0;
+            }
         }
     }
+    updateClockBuffer();  // Update display buffer
 }
 
-// Update clock buffer with current time
-void updateClockBuffer(void)
-{
-    led_buffer[0] = hour / 10;
-    led_buffer[1] = hour % 10;
-    led_buffer[2] = minute / 10;
-    led_buffer[3] = minute % 10;
-}
-
-// Timer interrupt callback: count timer and set flag
+// Timer interrupt callback: ONLY hardware timers (Ex7 requirement - opposite of Ex1-5)
 void ex7_run(void)
 {
-    timer_counter++;
-    
-    if (timer_counter >= TIMER_250MS) {
-        timer_counter = 0;
-        timer_flag = 1;
+    // Display switching timer (500ms) - sets flag only
+    display_counter++;
+    if (display_counter >= TIMER_500MS) {
+        display_counter = 0;
+        display_flag = 1;
     }
     
-    // DOT blinking every 500ms (50 * 10ms)
+    // DOT blinking timer (1s) - sets flag only  
     dot_counter++;
-    if (dot_counter >= 50) {
+    if (dot_counter >= TIMER_1S) {
         dot_counter = 0;
         dot_flag = 1;
     }
+    
+    // Clock update timer (1s using software timer from ex6)
+    timer_run();  // From ex6.c - manages timer0_counter and timer0_flag
 }
-
-// Task function: handle clock display switching
 void ex7_task(void)
 {
-    if (timer_flag) {
-        timer_flag = 0;
+    extern int index_led;     // From ex3.h (via ex5.h)
+    extern const int MAX_LED; // From ex3.h (via ex5.h)
+    extern int timer0_flag;   // From ex6.h
+    
+    // Handle display switching (500ms cycle) 
+    if (display_flag) {
+        display_flag = 0;
         
         HAL_GPIO_WritePin(GPIOA, EN0_Pin | EN1_Pin | EN2_Pin | EN3_Pin, GPIO_PIN_SET);
-        update7SEG(index_led);
+        update7SEG(index_led);  // From ex3.c (via ex5.h)
         
         index_led++;
         if (index_led >= MAX_LED) {
@@ -100,39 +87,15 @@ void ex7_task(void)
         }
     }
     
-    // DOT blinking in main function
+    // Handle DOT blinking (1s ON/OFF)
     if (dot_flag) {
         dot_flag = 0;
-        
-        dot_state = !dot_state;
-        if (dot_state) {
-            HAL_GPIO_WritePin(GPIOA, dot_Pin, GPIO_PIN_SET);
-        } else {
-            HAL_GPIO_WritePin(GPIOA, dot_Pin, GPIO_PIN_RESET);
-        }
+        HAL_GPIO_TogglePin(GPIOA, dot_Pin);
     }
-}
-
-// Update clock every second using software timer
-void ex7_update_clock(void)
-{
+    
+    // Handle clock update (1s using software timer from ex6)
     if (timer0_flag == 1) {
-        timer0_flag = 0;
-        
-        second++;
-        if (second >= 60) {
-            second = 0;
-            minute++;
-            if (minute >= 60) {
-                minute = 0;
-                hour++;
-                if (hour >= 24) {
-                    hour = 0;
-                }
-            }
-        }
-        
-        updateClockBuffer();
-        setTimer0(1000); // Reset timer for 1 second
+        updateClock();
+        setTimer0(1000);  // Reset timer for next 1s (from ex6)
     }
 }

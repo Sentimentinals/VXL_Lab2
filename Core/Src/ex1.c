@@ -3,7 +3,6 @@
 
 static int timer_counter = 0;
 static int current_display = 0;
-static int timer_flag = 0;
 
 // Initialize exercise 1: setup GPIO pins and variables
 void ex1_init(void)
@@ -122,23 +121,15 @@ void display7SEG(int num)
     }
 }
 
-// Timer interrupt callback: count timer and set flag
+// Timer interrupt callback: execute task directly in interrupt
 void ex1_run(void)
 {
     timer_counter++;
     
     if (timer_counter >= TIMER_500MS) {
         timer_counter = 0;
-        timer_flag = 1;
-    }
-}
-
-// Task function: handle GPIO control and display switching
-void ex1_task(void)
-{
-    if (timer_flag) {
-        timer_flag = 0;
         
+        // Execute task directly in interrupt
         HAL_GPIO_WritePin(GPIOA, EN0_Pin | EN1_Pin, GPIO_PIN_SET);
         
         if (current_display == 0) {
@@ -151,4 +142,10 @@ void ex1_task(void)
             current_display = 0;
         }
     }
+}
+
+// Task function: empty (all processing in interrupt)
+void ex1_task(void)
+{
+    // Empty - all processing moved to ex1_run() for interrupt execution
 }

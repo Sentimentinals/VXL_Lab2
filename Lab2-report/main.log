@@ -1,4 +1,4 @@
-This is XeTeX, Version 3.141592653-2.6-0.999997 (MiKTeX 25.4) (preloaded format=xelatex 2025.9.19)  20 SEP 2025 00:00
+This is XeTeX, Version 3.141592653-2.6-0.999997 (MiKTeX 25.4) (preloaded format=xelatex 2025.9.19)  22 SEP 2025 13:29
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -1390,19 +1390,13 @@ TextBlockOrigin set to 0pt x 0pt
 \@quotereset=\count535
  (main.aux
 
-LaTeX Warning: Label `bai1_pic5' multiply defined.
+LaTeX Warning: Label `bai2' multiply defined.
 
 
-LaTeX Warning: Label `bai1_pic8' multiply defined.
+LaTeX Warning: Label `bai2' multiply defined.
 
 
-LaTeX Warning: Label `bai1_pic9' multiply defined.
-
-
-LaTeX Warning: Label `bai1_pic18' multiply defined.
-
-
-LaTeX Warning: Label `bai1_pic3' multiply defined.
+LaTeX Warning: Label `bai2' multiply defined.
 
 )
 \openout1 = `main.aux'.
@@ -1645,7 +1639,7 @@ File: lstlang1.sty 2024/09/23 1.10c listings language file
 (C:\Program Files\MiKTeX\tex/latex/listings\lstmisc.sty
 File: lstmisc.sty 2024/09/23 1.10c (Carsten Heinz)
 )
-(source/content/bai_1.tex
+(source/content/bai_2.tex
 
 LaTeX Font Info:    Font shape `TU/TimesNewRoman(0)/m/sl' in size <12> not avai
 lable
@@ -1662,164 +1656,178 @@ File: source/picture/chapter.png Graphic file (type bmp)
 [2
 
 ]
-Overfull \hbox (1.76038pt too wide) in paragraph at lines 4--5
-\TU/TimesNewRoman(0)/m/n/12 In this manual, the STM32CubeIDE is used as an edit
-or to program the ARM micro-controller.
- []
+File: source/picture/bai_2/led_scanning1.png Graphic file (type bmp)
+<source/picture/bai_2/led_scanning1.png>
 
-
-Underfull \hbox (badness 10000) in paragraph at lines 4--5
+Underfull \hbox (badness 10000) in paragraph at lines 14--15
 
  []
 
-File: source/picture/bai_1/cubeide.jpg Graphic file (type bmp)
-<source/picture/bai_1/cubeide.jpg>
 
-Overfull \hbox (8.60727pt too wide) in paragraph at lines 21--22
- [][]$[]$[][] 
+Underfull \hbox (badness 10000) in paragraph at lines 17--18
+
  []
 
 
 
 [3]
-File: source/picture/bai_1/stm_01.PNG Graphic file (type bmp)
-<source/picture/bai_1/stm_01.PNG>
-
-Underfull \hbox (badness 10000) in paragraph at lines 44--45
+Underfull \hbox (badness 10000) in paragraph at lines 24--25
 
  []
 
-File: source/picture/bai_1/stm_02.PNG Graphic file (type bmp)
-<source/picture/bai_1/stm_02.PNG>
+File: source/picture/bai_2/lab2_m1.PNG Graphic file (type bmp)
+<source/picture/bai_2/lab2_m1.PNG>
+File: source/picture/bai_2/lab2_m2.PNG Graphic file (type bmp)
+<source/picture/bai_2/lab2_m2.PNG>
 
 
 [4]
-File: source/picture/bai_1/stm_03.PNG Graphic file (type bmp)
-<source/picture/bai_1/stm_03.PNG>
+File: source/picture/bai_2/lab2_m3.PNG Graphic file (type bmp)
+<source/picture/bai_2/lab2_m3.PNG>
 
-Underfull \hbox (badness 10000) in paragraph at lines 65--66
-
- []
-
-File: source/picture/bai_1/stm_04.PNG Graphic file (type bmp)
-<source/picture/bai_1/stm_04.PNG>
-
-
-[5]
-File: source/picture/bai_1/stm_05.PNG Graphic file (type bmp)
-<source/picture/bai_1/stm_05.PNG>
-
-Underfull \hbox (badness 10000) in paragraph at lines 85--86
-
- []
-
-File: source/picture/bai_1/stm_06.PNG Graphic file (type bmp)
-<source/picture/bai_1/stm_06.PNG>
-
-Underfull \hbox (badness 10000) in paragraph at lines 96--97
+Underfull \hbox (badness 10000) in paragraph at lines 60--61
 
  []
 
 Package hyperref Info: bookmark level for unknown lstlisting defaults to 0 on i
-nput line 99.
+nput line 64.
 
-
-[6]
-
-[7]
-File: source/picture/bai_1/stm_07.PNG Graphic file (type bmp)
-<source/picture/bai_1/stm_07.PNG>
-
-Underfull \hbox (badness 10000) in paragraph at lines 154--155
+Underfull \hbox (badness 10000) in paragraph at lines 83--84
 
  []
 
-File: source/picture/bai_1/stm_08.PNG Graphic file (type bmp)
-<source/picture/bai_1/stm_08.PNG>
 
-Underfull \hbox (badness 10000) in paragraph at lines 165--166
+
+[5]
+Underfull \hbox (badness 10000) in paragraph at lines 109--110
+
+ []
+
+
+
+[6]
+Underfull \hbox (badness 10000) in paragraph at lines 116--117
+
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 118--119
+
+ []
+
+File: source/picture/bai_2/lab2_ex1a.PNG Graphic file (type bmp)
+<source/picture/bai_2/lab2_ex1a.PNG>
+
+Underfull \hbox (badness 10000) in paragraph at lines 138--139
+
+ []
+
+
+
+[7]
+File: source/picture/bai_2/Ex1_schematic.png Graphic file (type bmp)
+<source/picture/bai_2/Ex1_schematic.png>
+
+Underfull \hbox (badness 10000) in paragraph at lines 140--146
+
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 147--148
+
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 159--160
+
+ []
+
+File: source/picture/bai_2/lab2_ex2a.PNG Graphic file (type bmp)
+<source/picture/bai_2/lab2_ex2a.PNG>
+
+Underfull \hbox (badness 10000) in paragraph at lines 171--172
 
  []
 
 
 
 [8]
-Underfull \hbox (badness 10000) in paragraph at lines 172--173
+File: source/picture/bai_2/Ex2_schematic.png Graphic file (type bmp)
+<source/picture/bai_2/Ex2_schematic.png>
+
+Underfull \hbox (badness 10000) in paragraph at lines 173--179
 
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 174--175
+Underfull \hbox (badness 10000) in paragraph at lines 180--181
 
  []
 
-File: source/picture/bai_1/pic5.PNG Graphic file (type bmp)
-<source/picture/bai_1/pic5.PNG>
 
-Underfull \hbox (badness 10000) in paragraph at lines 184--185
+Underfull \hbox (badness 10000) in paragraph at lines 190--191
 
  []
 
-File: source/picture/bai_1/pic6.PNG Graphic file (type bmp)
-<source/picture/bai_1/pic6.PNG>
-File: source/picture/bai_1/pic7.PNG Graphic file (type bmp)
-<source/picture/bai_1/pic7.PNG>
 
 
 [9]
-Underfull \hbox (badness 10000) in paragraph at lines 202--203
 
- []
-
-File: source/picture/bai_1/pic8.PNG Graphic file (type bmp)
-<source/picture/bai_1/pic8.PNG>
-File: source/picture/bai_1/pic9.PNG Graphic file (type bmp)
-<source/picture/bai_1/pic9.PNG>
-
+[10]
 Underfull \hbox (badness 10000) in paragraph at lines 219--220
 
  []
 
-File: source/picture/bai_1/pic10.PNG Graphic file (type bmp)
-<source/picture/bai_1/pic10.PNG>
-File: source/picture/bai_1/pic11.PNG Graphic file (type bmp)
-<source/picture/bai_1/pic11.PNG>
 
-
-[10]
-
-[11]
-File: source/picture/bai_1/pic14.PNG Graphic file (type bmp)
-<source/picture/bai_1/pic14.PNG>
-File: source/picture/bai_1/pic15.PNG Graphic file (type bmp)
-<source/picture/bai_1/pic15.PNG>
-File: source/picture/bai_1/pic16.PNG Graphic file (type bmp)
-<source/picture/bai_1/pic16.PNG>
-
-
-[12]
-File: source/picture/bai_1/pic17.PNG Graphic file (type bmp)
-<source/picture/bai_1/pic17.PNG>
-
-
-[13]
-File: source/picture/bai_1/pic18.PNG Graphic file (type bmp)
-<source/picture/bai_1/pic18.PNG>
-File: source/picture/bai_1/pic18a.PNG Graphic file (type bmp)
-<source/picture/bai_1/pic18a.PNG>
-
-
-[14]
-Underfull \hbox (badness 10000) in paragraph at lines 306--307
+Underfull \hbox (badness 10000) in paragraph at lines 221--222
 
  []
 
-File: source/picture/bai_1/pic1.PNG Graphic file (type bmp)
-<source/picture/bai_1/pic1.PNG>
-File: source/picture/bai_1/Ex1_schematic.png Graphic file (type bmp)
-<source/picture/bai_1/Ex1_schematic.png>
 
-Underfull \hbox (badness 10000) in paragraph at lines 319--324
+
+[11]
+Underfull \hbox (badness 10000) in paragraph at lines 251--252
+
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 266--267
+
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 269--270
+
+ []
+
+
+
+[12]
+Underfull \hbox (badness 10000) in paragraph at lines 305--306
+
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 318--319
+
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 320--321
+
+ []
+
+
+
+[13]
+Underfull \hbox (badness 10000) in paragraph at lines 341--342
+
+ []
+
+
+
+[14]
+Underfull \hbox (badness 10000) in paragraph at lines 372--373
 
  []
 
@@ -1828,101 +1836,52 @@ Underfull \hbox (badness 10000) in paragraph at lines 319--324
 [15]
 
 [16]
-Underfull \hbox (badness 10000) in paragraph at lines 344--345
-
- []
-
-File: source/picture/bai_1/Ex2_schematic.png Graphic file (type bmp)
-<source/picture/bai_1/Ex2_schematic.png>
-
-Underfull \hbox (badness 10000) in paragraph at lines 348--354
+Underfull \hbox (badness 10000) in paragraph at lines 487--488
 
  []
 
 
 
 [17]
-File: source/picture/bai_1/pic2.jpg Graphic file (type bmp)
-<source/picture/bai_1/pic2.jpg>
-File: source/picture/bai_1/Ex3_schematic.png Graphic file (type bmp)
-<source/picture/bai_1/Ex3_schematic.png>
-
 
 [18]
-Underfull \hbox (badness 10000) in paragraph at lines 394--395
-
- []
-
-File: source/picture/bai_1/pic3.PNG Graphic file (type bmp)
-<source/picture/bai_1/pic3.PNG>
-
 
 [19]
-File: source/picture/bai_1/Ex4_schematic.png Graphic file (type bmp)
-<source/picture/bai_1/Ex4_schematic.png>
 
-Underfull \hbox (badness 10000) in paragraph at lines 417--422
+[20]
+File: source/picture/bai_2/lab2_m4.PNG Graphic file (type bmp)
+<source/picture/bai_2/lab2_m4.PNG>
+
+Underfull \hbox (badness 10000) in paragraph at lines 658--659
 
  []
 
 
 
-[20]
-
 [21]
+File: source/picture/bai_2/Ex9_schematic.png Graphic file (type bmp)
+<source/picture/bai_2/Ex9_schematic.png>
+
+Underfull \hbox (badness 10000) in paragraph at lines 660--666
+
+ []
+
+
 
 [22]
+Overfull \hbox (0.54738pt too wide) in paragraph at lines 729--733
+[]\TU/TimesNewRoman(0)/b/n/12 Report 1:  \TU/TimesNewRoman(0)/m/n/12 Briefly de
+scribe your solution and present your source code in the report. []\TU/TimesNew
+Roman(0)/b/n/12 Solution
+ []
+
+
 
 [23]
 
-[24]
-Underfull \hbox (badness 10000) in paragraph at lines 535--536
+[24])
 
- []
-
-File: source/picture/bai_1/Ex5_schematic.png Graphic file (type bmp)
-<source/picture/bai_1/Ex5_schematic.png>
-
-
-[25]
-
-[26]
-
-[27]
-
-[28]
-
-[29]
-
-[30]
-
-[31]
-
-[32]
-
-[33]
-File: source/picture/bai_1/pic4.PNG Graphic file (type bmp)
-<source/picture/bai_1/pic4.PNG>
-File: source/picture/bai_1/Ex6_schematic.png Graphic file (type bmp)
-<source/picture/bai_1/Ex6_schematic.png>
-
-
-[34]
-
-[35]
-
-[36]
-
-[37]
-File: source/picture/bai_1/Ex10_schematic.png Graphic file (type bmp)
-<source/picture/bai_1/Ex10_schematic.png>
-
-
-[38]
-
-[39])
-
-[40] (main.aux)
+[25] (main.aux)
  ***********
 LaTeX2e <2025-06-01> patch level 1
 L3 programming layer <2025-08-13>
@@ -1932,18 +1891,18 @@ L3 programming layer <2025-08-13>
 LaTeX Warning: There were multiply-defined labels.
 
 Package rerunfilecheck Info: File `main.out' has not changed.
-(rerunfilecheck)             Checksum: 7CFC4F209882295126055DE5C609A956;1946.
+(rerunfilecheck)             Checksum: E729B0FC07C8F35BE390597359ADA812;1851.
 Package logreq Info: Writing requests to 'main.run.xml'.
 \openout1 = `main.run.xml'.
 
  ) 
 Here is how much of TeX's memory you used:
- 42938 strings out of 403249
- 856930 string characters out of 5465207
- 2085422 words of memory out of 5000000
- 70732 multiletter control sequences out of 15000+600000
+ 42715 strings out of 403249
+ 848840 string characters out of 5465207
+ 2029108 words of memory out of 5000000
+ 70533 multiletter control sequences out of 15000+600000
  636802 words of font info for 113 fonts, out of 8000000 for 9000
  1348 hyphenation exceptions out of 8191
- 84i,12n,95p,695b,4001s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 84i,12n,95p,874b,4001s stack positions out of 10000i,1000n,20000p,200000b,200000s
 
-Output written on main.pdf (42 pages).
+Output written on main.pdf (27 pages).

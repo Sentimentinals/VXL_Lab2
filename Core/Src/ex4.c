@@ -4,6 +4,7 @@ static int led_switch_count = 0;
 static int dot_state = 0;
 static int led_switch_flag = 0;
 static int dot_flag = 1;
+static int led_red_state = 0;
 
 // Initialize exercise 4: setup GPIO pins and variables
 void ex4_init(void)
@@ -11,6 +12,7 @@ void ex4_init(void)
     led_switch_count = 0;
     index_led = 0; 
     dot_state = 0;
+    led_red_state = 0;
     
     HAL_GPIO_WritePin(GPIOA, EN0_Pin | EN1_Pin | EN2_Pin | EN3_Pin, GPIO_PIN_SET);
     HAL_GPIO_WritePin(GPIOA, LED_RED_Pin, GPIO_PIN_SET);
@@ -42,6 +44,12 @@ void ex4_run(void)
         HAL_GPIO_WritePin(GPIOA, dot_Pin, GPIO_PIN_SET);
     } else {
         HAL_GPIO_WritePin(GPIOA, dot_Pin, GPIO_PIN_RESET);
+    }
+    
+    // LED red blinking every second (100 * 10ms = 1000ms)
+    if (led_switch_count % 100 == 0) {
+        led_red_state = !led_red_state;
+        HAL_GPIO_WritePin(GPIOA, LED_RED_Pin, led_red_state ? GPIO_PIN_RESET : GPIO_PIN_SET);
     }
 }
 

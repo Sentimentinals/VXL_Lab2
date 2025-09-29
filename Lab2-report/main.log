@@ -1,4 +1,4 @@
-This is XeTeX, Version 3.141592653-2.6-0.999997 (MiKTeX 25.4) (preloaded format=xelatex 2025.9.19)  22 SEP 2025 13:29
+This is XeTeX, Version 3.141592653-2.6-0.999997 (MiKTeX 25.4) (preloaded format=xelatex 2025.9.19)  22 SEP 2025 18:13
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -1738,138 +1738,133 @@ Underfull \hbox (badness 10000) in paragraph at lines 147--148
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 159--160
 
- []
-
+[8]
 File: source/picture/bai_2/lab2_ex2a.PNG Graphic file (type bmp)
 <source/picture/bai_2/lab2_ex2a.PNG>
 
-Underfull \hbox (badness 10000) in paragraph at lines 171--172
+Underfull \hbox (badness 10000) in paragraph at lines 187--188
 
  []
 
-
-
-[8]
 File: source/picture/bai_2/Ex2_schematic.png Graphic file (type bmp)
 <source/picture/bai_2/Ex2_schematic.png>
 
-Underfull \hbox (badness 10000) in paragraph at lines 173--179
-
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 180--181
-
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 190--191
+Underfull \hbox (badness 10000) in paragraph at lines 189--195
 
  []
 
 
 
 [9]
-
-[10]
-Underfull \hbox (badness 10000) in paragraph at lines 219--220
+Underfull \hbox (badness 10000) in paragraph at lines 196--197
 
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 221--222
+
+[10]
+Underfull \hbox (badness 10000) in paragraph at lines 263--264
 
  []
 
 
 
 [11]
-Underfull \hbox (badness 10000) in paragraph at lines 251--252
+Underfull \hbox (badness 10000) in paragraph at lines 265--266
 
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 266--267
-
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 269--270
+Underfull \hbox (badness 10000) in paragraph at lines 295--296
 
  []
 
 
 
 [12]
-Underfull \hbox (badness 10000) in paragraph at lines 305--306
-
- []
-
-
 Underfull \hbox (badness 10000) in paragraph at lines 318--319
 
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 320--321
+Underfull \hbox (badness 10000) in paragraph at lines 321--322
 
  []
 
 
 
 [13]
-Underfull \hbox (badness 10000) in paragraph at lines 341--342
+Underfull \hbox (badness 10000) in paragraph at lines 371--372
+
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 384--385
+
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 386--387
 
  []
 
 
 
 [14]
-Underfull \hbox (badness 10000) in paragraph at lines 372--373
+Underfull \hbox (badness 10000) in paragraph at lines 407--408
 
  []
 
 
 
 [15]
-
-[16]
-Underfull \hbox (badness 10000) in paragraph at lines 487--488
+Underfull \hbox (badness 10000) in paragraph at lines 438--439
 
  []
 
 
 
+[16]
+
 [17]
+Underfull \hbox (badness 10000) in paragraph at lines 553--554
+
+ []
+
+
 
 [18]
 
 [19]
 
 [20]
+
+[21]
 File: source/picture/bai_2/lab2_m4.PNG Graphic file (type bmp)
 <source/picture/bai_2/lab2_m4.PNG>
 
-Underfull \hbox (badness 10000) in paragraph at lines 658--659
+Underfull \hbox (badness 10000) in paragraph at lines 715--716
 
  []
 
-
-
-[21]
 File: source/picture/bai_2/Ex9_schematic.png Graphic file (type bmp)
 <source/picture/bai_2/Ex9_schematic.png>
 
-Underfull \hbox (badness 10000) in paragraph at lines 660--666
+Underfull \hbox (badness 10000) in paragraph at lines 717--723
 
  []
 
 
 
 [22]
-Overfull \hbox (0.54738pt too wide) in paragraph at lines 729--733
+
+[23]
+
+[24]
+
+[25]
+Overfull \hbox (0.54738pt too wide) in paragraph at lines 871--875
 []\TU/TimesNewRoman(0)/b/n/12 Report 1:  \TU/TimesNewRoman(0)/m/n/12 Briefly de
 scribe your solution and present your source code in the report. []\TU/TimesNew
 Roman(0)/b/n/12 Solution
@@ -1877,11 +1872,11 @@ Roman(0)/b/n/12 Solution
 
 
 
-[23]
+[26])
 
-[24])
+[27]
 
-[25] (main.aux)
+[28] (main.aux)
  ***********
 LaTeX2e <2025-06-01> patch level 1
 L3 programming layer <2025-08-13>
@@ -1897,12 +1892,12 @@ Package logreq Info: Writing requests to 'main.run.xml'.
 
  ) 
 Here is how much of TeX's memory you used:
- 42715 strings out of 403249
- 848840 string characters out of 5465207
- 2029108 words of memory out of 5000000
- 70533 multiletter control sequences out of 15000+600000
+ 42763 strings out of 403249
+ 850182 string characters out of 5465207
+ 2082108 words of memory out of 5000000
+ 70581 multiletter control sequences out of 15000+600000
  636802 words of font info for 113 fonts, out of 8000000 for 9000
  1348 hyphenation exceptions out of 8191
- 84i,12n,95p,874b,4001s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 84i,12n,95p,909b,4001s stack positions out of 10000i,1000n,20000p,200000b,200000s
 
-Output written on main.pdf (27 pages).
+Output written on main.pdf (30 pages).

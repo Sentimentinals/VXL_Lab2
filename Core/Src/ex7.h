@@ -16,7 +16,7 @@ extern int led_buffer[4];  // From ex3 (via ex5)
 // Ex7 functions
 void ex7_init(void);           // Initialize GPIO and variables
 void updateClockBuffer(void);  // Update clock display buffer (from ex5)
-void updateClock(void);        // Update hour/minute/second values
+void ex7_updateClock(void);    // Update hour/minute/second values (ex7 version)
 void ex7_run(void);            // Timer callback logic  
 void ex7_task(void);           // Task logic (display + clock update)
 

@@ -4,6 +4,7 @@ static int timer_counter = 0;
 static int current_display = 0;
 static int display_state = 0;
 static int timer_flag = 0;
+static int led_red_state = 0;
 
 static const int time_digits[4] = {1, 2, 3, 0};
 
@@ -13,6 +14,7 @@ void ex2_init(void)
     current_display = 3;  // Pre-load to 3, so (3+1)&0x03 = 0 for the first display
     display_state = 0;    // Start with state OFF
     timer_flag = 0;       // Let timer naturally trigger
+    led_red_state = 0;
     
     HAL_GPIO_WritePin(GPIOA, EN0_Pin | EN1_Pin | EN2_Pin | EN3_Pin, GPIO_PIN_SET);
     HAL_GPIO_WritePin(GPIOA, dot_Pin, GPIO_PIN_RESET);
@@ -23,7 +25,9 @@ void ex2_init(void)
 // Timer interrupt callback AND task execution (Ex1-5 approach: all in interrupt)
 void ex2_run(void)
 {
-    if (++timer_counter >= TIMER_500MS) {
+    timer_counter++;
+    
+    if (timer_counter >= TIMER_500MS) {
         timer_counter = 0;
         
         // Execute task directly in interrupt (Ex1-5 optimization)
@@ -46,11 +50,15 @@ void ex2_run(void)
             }
             
             HAL_GPIO_WritePin(GPIOA, dot_Pin, GPIO_PIN_SET);
-            HAL_GPIO_WritePin(GPIOA, LED_RED_Pin, GPIO_PIN_RESET);
         } else {
             HAL_GPIO_WritePin(GPIOA, dot_Pin, GPIO_PIN_RESET);
-            HAL_GPIO_WritePin(GPIOA, LED_RED_Pin, GPIO_PIN_SET);
         }
+    }
+    
+    // LED red blinking every second (100 * 10ms = 1000ms)
+    if (timer_counter % 100 == 0) {
+        led_red_state = !led_red_state;
+        HAL_GPIO_WritePin(GPIOA, LED_RED_Pin, led_red_state ? GPIO_PIN_RESET : GPIO_PIN_SET);
     }
 }
 void ex2_task(void)

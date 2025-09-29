@@ -4,12 +4,12 @@
 \contentsline {section}{\numberline {2}Timer Interrupt Setup}{4}{section.1.2}%
 \contentsline {section}{\numberline {3}Exercise and Report}{7}{section.1.3}%
 \contentsline {subsection}{\numberline {3.1}Exercise 1}{7}{subsection.1.3.1}%
-\contentsline {subsection}{\numberline {3.2}Exercise 2}{8}{subsection.1.3.2}%
-\contentsline {subsection}{\numberline {3.3}Exercise 3}{10}{subsection.1.3.3}%
-\contentsline {subsection}{\numberline {3.4}Exercise 4}{12}{subsection.1.3.4}%
-\contentsline {subsection}{\numberline {3.5}Exercise 5}{12}{subsection.1.3.5}%
-\contentsline {subsection}{\numberline {3.6}Exercise 6}{13}{subsection.1.3.6}%
-\contentsline {subsection}{\numberline {3.7}Exercise 7}{15}{subsection.1.3.7}%
-\contentsline {subsection}{\numberline {3.8}Exercise 8}{17}{subsection.1.3.8}%
-\contentsline {subsection}{\numberline {3.9}Exercise 9}{21}{subsection.1.3.9}%
-\contentsline {subsection}{\numberline {3.10}Exercise 10}{23}{subsection.1.3.10}%
+\contentsline {subsection}{\numberline {3.2}Exercise 2}{9}{subsection.1.3.2}%
+\contentsline {subsection}{\numberline {3.3}Exercise 3}{11}{subsection.1.3.3}%
+\contentsline {subsection}{\numberline {3.4}Exercise 4}{13}{subsection.1.3.4}%
+\contentsline {subsection}{\numberline {3.5}Exercise 5}{14}{subsection.1.3.5}%
+\contentsline {subsection}{\numberline {3.6}Exercise 6}{14}{subsection.1.3.6}%
+\contentsline {subsection}{\numberline {3.7}Exercise 7}{16}{subsection.1.3.7}%
+\contentsline {subsection}{\numberline {3.8}Exercise 8}{19}{subsection.1.3.8}%
+\contentsline {subsection}{\numberline {3.9}Exercise 9}{22}{subsection.1.3.9}%
+\contentsline {subsection}{\numberline {3.10}Exercise 10}{26}{subsection.1.3.10}%

@@ -3,11 +3,17 @@
 
 static int timer_counter = 0;
 static int current_display = 0;
+static int led_red_state = 0;
 
 // Initialize exercise 1: setup GPIO pins and variables
 void ex1_init(void)
 {
+    timer_counter = 0;
+    current_display = 0;
+    led_red_state = 0;
+    
     HAL_GPIO_WritePin(GPIOA, EN0_Pin | EN1_Pin, GPIO_PIN_SET);
+    HAL_GPIO_WritePin(GPIOA, LED_RED_Pin, GPIO_PIN_SET);
     HAL_GPIO_WritePin(GPIOB, SEG0_Pin|SEG1_Pin|SEG2_Pin|SEG3_Pin|SEG4_Pin|SEG5_Pin|SEG6_Pin, GPIO_PIN_SET);
 }
 
@@ -129,23 +135,31 @@ void ex1_run(void)
     if (timer_counter >= TIMER_500MS) {
         timer_counter = 0;
         
-        // Execute task directly in interrupt
+        // Turn off all segments first
         HAL_GPIO_WritePin(GPIOA, EN0_Pin | EN1_Pin, GPIO_PIN_SET);
         
         if (current_display == 0) {
+            // Display number "1" on first seven segment
             display7SEG(1);
             HAL_GPIO_WritePin(GPIOA, EN0_Pin, GPIO_PIN_RESET);
             current_display = 1;
         } else {
+            // Display number "2" on second seven segment
             display7SEG(2);
             HAL_GPIO_WritePin(GPIOA, EN1_Pin, GPIO_PIN_RESET);
             current_display = 0;
         }
     }
+    
+    // LED red blinking every second (100 * 10ms = 1000ms)
+    if (timer_counter % 100 == 0) {
+        led_red_state = !led_red_state;
+        HAL_GPIO_WritePin(GPIOA, LED_RED_Pin, led_red_state ? GPIO_PIN_RESET : GPIO_PIN_SET);
+    }
 }
 
-// Task function: empty (all processing in interrupt)
+
 void ex1_task(void)
 {
-    // Empty - all processing moved to ex1_run() for interrupt execution
+
 }

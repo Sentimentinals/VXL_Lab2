@@ -4,22 +4,15 @@
 #include "main.h"
 #include "ex8.h"  // Inherit from ex8 (complete clock + display logic)
 
-#define TIMER_MATRIX 30  // 30ms per column for smooth display (300ms total)
-#define TIMER_LED_RED 100 // 100ms for LED RED blinking (1s ON/OFF)
+#define TIMER_MATRIX 50  // 50ms per column for Proteus 8.17 compatibility (400ms total)
 
 // LED Matrix variables
 extern const int MAX_LED_MATRIX;
 extern int index_led_matrix;
 extern uint8_t matrix_buffer[8];
-extern int matrix_column_offset;  // Column offset for horizontal animation
 
 // LED Matrix function
 void updateLEDMatrix(int index);
-
-// LED RED blinking variables
-extern int led_red_timer_counter;
-extern int led_red_timer_flag;
-void setLedRedTimer(int duration);
 
 // Ex9 specific functions
 void ex9_init(void);              // Initialize matrix and inherit ex7 setup

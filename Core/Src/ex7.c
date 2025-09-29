@@ -6,14 +6,14 @@ extern int hour, minute, second;
 static int display_counter = 0;
 static int display_flag = 0;
 
-static int dot_counter = 0;
-static int dot_flag = 0;
+static int led_counter = 0;        // Gộp dot và LED red chung
+static int led_flag = 0;           // Gộp dot và LED red chung
 
 
 void ex7_init(void)
 {
     display_counter = 0;
-    dot_counter = 0;
+    led_counter = 0;        // Gộp dot và LED red chung
     extern int index_led; 
     index_led = 0;
     
@@ -30,8 +30,8 @@ void ex7_init(void)
 
 // updateClockBuffer function inherited from ex5.c
 
-// Update clock values (hour, minute, second)
-void updateClock(void)
+// Update clock values (hour, minute, second) - ex7 version
+void ex7_updateClock(void)
 {
     second++;
     if (second >= 60) {
@@ -58,11 +58,11 @@ void ex7_run(void)
         display_flag = 1;
     }
     
-    // DOT blinking timer (1s) - sets flag only  
-    dot_counter++;
-    if (dot_counter >= TIMER_1S) {
-        dot_counter = 0;
-        dot_flag = 1;
+    // LED blinking timer (1s) - gộp dot và LED red - sets flag only
+    led_counter++;
+    if (led_counter >= TIMER_1S) {
+        led_counter = 0;
+        led_flag = 1;
     }
     
     // Clock update timer (1s using software timer from ex6)
@@ -87,15 +87,16 @@ void ex7_task(void)
         }
     }
     
-    // Handle DOT blinking (1s ON/OFF)
-    if (dot_flag) {
-        dot_flag = 0;
+    // Handle LED blinking (1s ON/OFF) - gộp dot và LED red
+    if (led_flag) {
+        led_flag = 0;
         HAL_GPIO_TogglePin(GPIOA, dot_Pin);
+        HAL_GPIO_TogglePin(GPIOA, LED_RED_Pin);
     }
     
     // Handle clock update (1s using software timer from ex6)
     if (timer0_flag == 1) {
-        updateClock();
+        ex7_updateClock();
         setTimer0(1000);  // Reset timer for next 1s (from ex6)
     }
 }

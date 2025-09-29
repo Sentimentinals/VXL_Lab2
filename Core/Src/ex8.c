@@ -7,13 +7,11 @@
 
 int display_timer_counter = 0;
 int display_timer_flag = 0;
-int dot_timer_counter = 0;
-int dot_timer_flag = 0;
+int led_timer_counter = 0;        // Gộp dot và LED red chung
+int led_timer_flag = 0;           // Gộp dot và LED red chung
 int clock_timer_counter = 0;
 int clock_timer_flag = 0;
 
-// Display index for main task processing
-// index_led and MAX_LED are defined in ex3.c
 
 // Set display switching timer (500ms)
 void setDisplayTimer(int duration)
@@ -22,11 +20,11 @@ void setDisplayTimer(int duration)
     display_timer_flag = 0;
 }
 
-// Set DOT blinking timer (1s)
-void setDotTimer(int duration)
+// Set LED blinking timer (1s) - gộp dot và LED red
+void setLedTimer(int duration)
 {
-    dot_timer_counter = duration / 10;  // 10ms timer cycle
-    dot_timer_flag = 0;
+    led_timer_counter = duration / 10;  // 10ms timer cycle
+    led_timer_flag = 0;
 }
 
 // Set clock update timer (1s)
@@ -44,7 +42,7 @@ void ex8_init(void)
     
     // Initialize all software timers
     setDisplayTimer(500);  
-    setDotTimer(1000);     
+    setLedTimer(1000);     
     setClockTimer(1000);
     
     updateClockBuffer();  // From ex5.c
@@ -55,8 +53,6 @@ void ex8_init(void)
     HAL_GPIO_WritePin(GPIOA, dot_Pin, GPIO_PIN_RESET);
     HAL_GPIO_WritePin(GPIOB, SEG0_Pin|SEG1_Pin|SEG2_Pin|SEG3_Pin|SEG4_Pin|SEG5_Pin|SEG6_Pin, GPIO_PIN_SET);
 }
-
-// updateClockBuffer function inherited from ex5.c
 
 // Update clock values (hour, minute, second)
 void updateClock(void)
@@ -76,7 +72,7 @@ void updateClock(void)
     updateClockBuffer();  // Update display buffer
 }
 
-// Timer interrupt: ONLY software timers (Ex8 requirement - ultimate optimization)
+
 void ex8_run(void)
 {
     // Display switching software timer - NO GPIO processing in interrupt!
@@ -87,11 +83,10 @@ void ex8_run(void)
         }
     }
     
-    // DOT blinking software timer - NO GPIO processing in interrupt!
-    if (dot_timer_counter > 0) {
-        dot_timer_counter--;
-        if (dot_timer_counter == 0) {
-            dot_timer_flag = 1;
+    if (led_timer_counter > 0) {
+        led_timer_counter--;
+        if (led_timer_counter == 0) {
+            led_timer_flag = 1;
         }
     }
     
@@ -107,33 +102,31 @@ void ex8_run(void)
 // Task function: ALL processing moved to main (including update7SEG)
 void ex8_task(void)
 {
-    extern int index_led;     // From ex3.c
-    extern const int MAX_LED; // From ex3.c
+    extern int index_led;     
+    extern const int MAX_LED; 
     
     if (display_timer_flag) {
         display_timer_flag = 0;
         
         // ALL display processing moved to main (Ex8 requirement - opposite of Ex1-5)
         HAL_GPIO_WritePin(GPIOA, EN0_Pin | EN1_Pin | EN2_Pin | EN3_Pin, GPIO_PIN_SET);
-        update7SEG(index_led);  // From ex3.c - MOVED FROM INTERRUPT TO MAIN (Ex8 requirement)!
+        update7SEG(index_led);  
         
         index_led++;
         if (index_led >= MAX_LED) {
             index_led = 0;
         }
         
-        // Reset timer for next 500ms
         setDisplayTimer(500);
     }
     
-    // Handle DOT blinking (1s ON/OFF) - moved from interrupt
-    if (dot_timer_flag) {
-        dot_timer_flag = 0;
+    if (led_timer_flag) {
+        led_timer_flag = 0;
         
-        // DOT processing in main task (not interrupt)
         HAL_GPIO_TogglePin(GPIOA, dot_Pin);
+        HAL_GPIO_TogglePin(GPIOA, LED_RED_Pin);
         
-        setDotTimer(1000);
+        setLedTimer(1000);
     }
     
     if (clock_timer_flag) {

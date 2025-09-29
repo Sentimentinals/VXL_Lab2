@@ -4,9 +4,10 @@
 #include "main.h"
 #include "ex3.h"
 
-// Clean timing
+// Clean timing - 1 second total display cycle (4 digits * 250ms = 1000ms)
 
 // Clock variables
+#define TIMER_250MS 25  // 250ms per digit for 1 second total cycle
 extern int hour, minute, second;
 extern int led_buffer[4];
 

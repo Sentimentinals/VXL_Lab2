@@ -26,12 +26,12 @@ void ex8_task(void);           // Main task: ALL processing moved here
 
 // Software timer management (based on ex6)
 void setDisplayTimer(int duration);
-void setDotTimer(int duration);
+void setLedTimer(int duration);        // Gộp dot và LED red
 void setClockTimer(int duration);
 
 // Timer variables (exposed for main task)
 extern int display_timer_counter, display_timer_flag;
-extern int dot_timer_counter, dot_timer_flag;
+extern int led_timer_counter, led_timer_flag;        // Gộp dot và LED red
 extern int clock_timer_counter, clock_timer_flag;
 
 #endif /* __EX8_H__ */
